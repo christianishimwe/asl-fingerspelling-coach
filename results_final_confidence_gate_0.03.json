@@ -1,0 +1,57 @@
+{
+  "header": "Confidence gate, measured on top of the shipped coaching rule (smooth_z25, z=2.5, persistence=1).\nSame bend / jitter / T / trials as the combined run (seed 0).\nVisible-history table: the newest frame is kept, and 30% of earlier frames are dropped. Gated throws those frames away. Ungated fills them with landmark noise at 25% of hand size and still runs the smoother.\nLost-current numbers are below the table: the newest frame has no detection. Gated gives no correction. Ungated repeats whatever the remaining frames would have said.",
+  "results": {
+    "gated": {
+      "correct_finger_pct": 56.53333333333333,
+      "correct_finger_and_direction_pct": 56.53333333333333,
+      "false_alarm_pct_on_correct_hands": 14.745098039215685,
+      "n_bent": 6375,
+      "n_clean": 1275,
+      "per_finger_correct_pct": {
+        "thumb": 25.647058823529413,
+        "index": 82.98039215686275,
+        "middle": 70.3529411764706,
+        "ring": 49.490196078431374,
+        "pinky": 54.19607843137255
+      }
+    },
+    "ungated": {
+      "correct_finger_pct": 56.97254901960784,
+      "correct_finger_and_direction_pct": 56.97254901960784,
+      "false_alarm_pct_on_correct_hands": 52.07843137254902,
+      "n_bent": 6375,
+      "n_clean": 1275,
+      "per_finger_correct_pct": {
+        "thumb": 35.05882352941177,
+        "index": 83.68627450980392,
+        "middle": 66.27450980392157,
+        "ring": 44.15686274509804,
+        "pinky": 55.68627450980392
+      }
+    }
+  },
+  "notes": "When the newest frame has no detection:\n  gated correction hints, after a bent hand:  0.0%\n  ungated stale hints, after a bent hand:    61.6%\n  gated correction hints, after a correct hand: 0.0%\n  ungated stale hints, after a correct hand:   15.0%\n  n bent 6375, n clean 1275\n\nHandedness score on the cached reference photos (min 0.826, 10th pct 0.959, median 0.984). Share below 0.6: 0.0%. Share below 0.8: 0.0%.\nReference photos through the live gate (conf \u2265 0.6, hand \u2265 0.07 of the long side, fewer than 3 landmarks in the outer 2%): pass 255, no_hand 0, low_conf 0, small 0, clipped 0\nThe score is MediaPipe's left/right confidence, not the palm-detector score. A missed detection never returns landmarks, so it is counted as no hand.",
+  "lost_current_frame": {
+    "n_bent": 6375,
+    "n_clean": 1275,
+    "gated_correction_hint_pct_on_bent_then_lost": 0.0,
+    "ungated_stale_correction_hint_pct_on_bent_then_lost": 61.55294117647059,
+    "gated_correction_hint_pct_on_clean_then_lost": 0.0,
+    "ungated_stale_correction_hint_pct_on_clean_then_lost": 14.980392156862745
+  },
+  "reference_photos": {
+    "n": 255,
+    "score_min": 0.8258939385414124,
+    "score_p10": 0.959166967868805,
+    "score_median": 0.9843646883964539,
+    "fraction_below_0.6": 0.0,
+    "fraction_below_0.8": 0.0,
+    "gate_counts": {
+      "pass": 255,
+      "no_hand": 0,
+      "low_conf": 0,
+      "small": 0,
+      "clipped": 0
+    }
+  }
+}

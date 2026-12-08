@@ -1,0 +1,44 @@
+{
+  "baseline": {
+    "correct_finger_pct": 62.023529411764706,
+    "correct_finger_and_direction_pct": 62.023529411764706,
+    "false_alarm_pct_on_correct_hands": 40.86274509803921,
+    "n_bent": 6375,
+    "n_clean": 1275,
+    "per_finger_correct_pct": {
+      "thumb": 32.0,
+      "index": 82.50980392156863,
+      "middle": 74.19607843137256,
+      "ring": 60.94117647058823,
+      "pinky": 60.470588235294116
+    }
+  },
+  "smoothed": {
+    "correct_finger_pct": 69.55294117647058,
+    "correct_finger_and_direction_pct": 69.55294117647058,
+    "false_alarm_pct_on_correct_hands": 31.137254901960784,
+    "n_bent": 6375,
+    "n_clean": 1275,
+    "per_finger_correct_pct": {
+      "thumb": 33.411764705882355,
+      "index": 90.58823529411765,
+      "middle": 85.6470588235294,
+      "ring": 69.80392156862744,
+      "pinky": 68.31372549019608
+    }
+  },
+  "persist": {
+    "correct_finger_pct": 28.4078431372549,
+    "correct_finger_and_direction_pct": 28.4078431372549,
+    "false_alarm_pct_on_correct_hands": 0.0784313725490196,
+    "n_bent": 6375,
+    "n_clean": 1275,
+    "per_finger_correct_pct": {
+      "thumb": 8.627450980392156,
+      "index": 54.588235294117645,
+      "middle": 33.96078431372549,
+      "ring": 21.568627450980394,
+      "pinky": 23.294117647058822
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "z_thresh": 2.5,
+  "persist_k": 1,
+  "sigma": 2.0,
+  "buffer": 15,
+  "min_frames": 5,
+  "conf_min": 0.6,
+  "min_hand_frac": 0.07,
+  "border_margin": 0.02,
+  "method": "smooth_z25",
+  "reason": "Among smoothing at z=2.5 with persistence 1, 2, or 3 frames, methods below 50% correct-finger were set aside, then the lowest false-alarm rate was kept. Selected smooth_z25.",
+  "finger_ok": 55.5921568627451,
+  "false_alarm": 14.509803921568627
+}

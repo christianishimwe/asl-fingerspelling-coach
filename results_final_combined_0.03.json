@@ -1,0 +1,75 @@
+{
+  "header": "Combined false-alarm policy, recomputed on the cached landmarks.\nLeave-one-out, bend 45\u00b0, jitter 3% of hand size, T=15, trials=5, seed=0.\nbaseline_z20 and smooth_z20 repeat the midterm rules (single frame, and Gaussian smoothing at z=2.0).\nThe z=2.5 rows add that threshold, then require the smoothed hint to agree for 2 or 3 frames.\nLetters: A 15, B 14, C 15, D 26, E 12, F 13, G 10, H 16, I 22, K 26, L 29, M 17, N 28, O 12.\nSelection: Among smoothing at z=2.5 with persistence 1, 2, or 3 frames, methods below 50% correct-finger were set aside, then the lowest false-alarm rate was kept. Selected smooth_z25.",
+  "results": {
+    "baseline_z20": {
+      "correct_finger_pct": 61.44313725490196,
+      "correct_finger_and_direction_pct": 61.44313725490196,
+      "false_alarm_pct_on_correct_hands": 43.450980392156865,
+      "n_bent": 6375,
+      "n_clean": 1275,
+      "per_finger_correct_pct": {
+        "thumb": 29.647058823529413,
+        "index": 85.25490196078431,
+        "middle": 73.25490196078431,
+        "ring": 60.470588235294116,
+        "pinky": 58.588235294117645
+      }
+    },
+    "smooth_z20": {
+      "correct_finger_pct": 67.9843137254902,
+      "correct_finger_and_direction_pct": 67.9843137254902,
+      "false_alarm_pct_on_correct_hands": 30.58823529411765,
+      "n_bent": 6375,
+      "n_clean": 1275,
+      "per_finger_correct_pct": {
+        "thumb": 31.84313725490196,
+        "index": 91.76470588235294,
+        "middle": 83.6078431372549,
+        "ring": 68.07843137254902,
+        "pinky": 64.62745098039215
+      }
+    },
+    "smooth_z25": {
+      "correct_finger_pct": 55.5921568627451,
+      "correct_finger_and_direction_pct": 55.5921568627451,
+      "false_alarm_pct_on_correct_hands": 14.509803921568627,
+      "n_bent": 6375,
+      "n_clean": 1275,
+      "per_finger_correct_pct": {
+        "thumb": 23.137254901960784,
+        "index": 83.6078431372549,
+        "middle": 69.17647058823529,
+        "ring": 51.05882352941177,
+        "pinky": 50.98039215686274
+      }
+    },
+    "smooth_z25_p2": {
+      "correct_finger_pct": 46.996078431372545,
+      "correct_finger_and_direction_pct": 46.996078431372545,
+      "false_alarm_pct_on_correct_hands": 5.490196078431373,
+      "n_bent": 6375,
+      "n_clean": 1275,
+      "per_finger_correct_pct": {
+        "thumb": 18.431372549019606,
+        "index": 77.88235294117646,
+        "middle": 57.568627450980394,
+        "ring": 41.254901960784316,
+        "pinky": 39.84313725490196
+      }
+    },
+    "smooth_z25_p3": {
+      "correct_finger_pct": 42.24313725490196,
+      "correct_finger_and_direction_pct": 42.24313725490196,
+      "false_alarm_pct_on_correct_hands": 2.5098039215686274,
+      "n_bent": 6375,
+      "n_clean": 1275,
+      "per_finger_correct_pct": {
+        "thumb": 17.098039215686274,
+        "index": 73.41176470588235,
+        "middle": 50.588235294117645,
+        "ring": 36.0,
+        "pinky": 34.11764705882353
+      }
+    }
+  }
+}

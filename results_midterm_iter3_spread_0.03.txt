@@ -1,0 +1,15 @@
+Hand detected in all but 0 images.
+{'A': 15, 'B': 14, 'C': 15, 'D': 26, 'E': 12, 'F': 13, 'G': 10, 'H': 16, 'I': 22, 'K': 26, 'L': 29, 'M': 17, 'N': 28, 'O': 12} samples per letter
+
+bend=45 deg, jitter=3.0% of hand size z=2.0 persist=5 thumb=spread
+method      finger ok %  finger+dir %  false alarm %
+baseline           62.0          62.0           40.9
+smoothed           69.6          69.6           31.1
+persist            28.4          28.4            0.1
+
+correct-finger % by which finger was bent:
+method       thumb   index  middle    ring   pinky
+baseline      32.0    82.5    74.2    60.9    60.5
+smoothed      33.4    90.6    85.6    69.8    68.3
+persist        8.6    54.6    34.0    21.6    23.3
+saved results.json

@@ -1,0 +1,61 @@
+{
+  "header": "Whole-hand Procrustes with RANSAC, same photos and the same 45\u00b0 bend test.\nEach hand is a similarity (scale, rotation, translation, no reflection) in the 2D image plane.\nRANSAC draws 20 minimal subsets and ignores landmarks farther than 0.12 hand-sizes from the letter's mean shape, then refits on the inliers. The score for a finger is the mean leftover distance of its two outer joints.\nThat distance is a z-score against the leave-one-out reference. Direction (curl vs straighten) still comes from the curl angle, because a distance has no sign.\nMedian fingertip move from a 45\u00b0 bend, as a fraction of hand size:\nfinger    image plane       3D\nthumb           0.285    0.473\nindex           0.208    0.413\nmiddle          0.160    0.435\nring            0.230    0.429\npinky           0.156    0.328\nNon-thumb image-plane median is 0.184. Procrustes uses the image plane (x, y). Inlier threshold is 0.12 of hand size.\nprocrustes_last_* uses the newest frame. procrustes_smooth_* smooths the distance, and the curl used for direction, over the 15-frame window.",
+  "results": {
+    "procrustes_last_z2": {
+      "correct_finger_pct": 79.37254901960785,
+      "correct_finger_and_direction_pct": 77.12941176470588,
+      "false_alarm_pct_on_correct_hands": 46.98039215686274,
+      "n_bent": 6375,
+      "n_clean": 1275,
+      "per_finger_correct_pct": {
+        "thumb": 87.52941176470588,
+        "index": 80.7843137254902,
+        "middle": 75.52941176470588,
+        "ring": 81.80392156862744,
+        "pinky": 71.2156862745098
+      }
+    },
+    "procrustes_last_z25": {
+      "correct_finger_pct": 76.37647058823529,
+      "correct_finger_and_direction_pct": 74.18039215686275,
+      "false_alarm_pct_on_correct_hands": 24.235294117647058,
+      "n_bent": 6375,
+      "n_clean": 1275,
+      "per_finger_correct_pct": {
+        "thumb": 86.90196078431373,
+        "index": 76.47058823529412,
+        "middle": 72.54901960784314,
+        "ring": 78.3529411764706,
+        "pinky": 67.6078431372549
+      }
+    },
+    "procrustes_smooth_z2": {
+      "correct_finger_pct": 81.94509803921568,
+      "correct_finger_and_direction_pct": 80.8156862745098,
+      "false_alarm_pct_on_correct_hands": 30.11764705882353,
+      "n_bent": 6375,
+      "n_clean": 1275,
+      "per_finger_correct_pct": {
+        "thumb": 88.07843137254902,
+        "index": 84.3921568627451,
+        "middle": 78.66666666666667,
+        "ring": 83.84313725490196,
+        "pinky": 74.74509803921569
+      }
+    },
+    "procrustes_smooth_z25": {
+      "correct_finger_pct": 78.19607843137256,
+      "correct_finger_and_direction_pct": 77.06666666666666,
+      "false_alarm_pct_on_correct_hands": 11.92156862745098,
+      "n_bent": 6375,
+      "n_clean": 1275,
+      "per_finger_correct_pct": {
+        "thumb": 87.37254901960785,
+        "index": 77.96078431372548,
+        "middle": 75.52941176470588,
+        "ring": 80.3921568627451,
+        "pinky": 69.72549019607843
+      }
+    }
+  }
+}

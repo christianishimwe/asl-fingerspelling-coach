@@ -1,0 +1,21 @@
+Combined false-alarm policy, recomputed on the cached landmarks.
+Leave-one-out, bend 45°, jitter 3% of hand size, T=15, trials=5, seed=0.
+baseline_z20 and smooth_z20 repeat the midterm rules (single frame, and Gaussian smoothing at z=2.0).
+The z=2.5 rows add that threshold, then require the smoothed hint to agree for 2 or 3 frames.
+Letters: A 15, B 14, C 15, D 26, E 12, F 13, G 10, H 16, I 22, K 26, L 29, M 17, N 28, O 12.
+Selection: Among smoothing at z=2.5 with persistence 1, 2, or 3 frames, methods below 50% correct-finger were set aside, then the lowest false-alarm rate was kept. Selected smooth_z25.
+
+method                  finger ok %  finger+dir %  false alarm %   n_bent  n_clean
+baseline_z20                   61.4          61.4           43.5     6375     1275
+smooth_z20                     68.0          68.0           30.6     6375     1275
+smooth_z25                     55.6          55.6           14.5     6375     1275
+smooth_z25_p2                  47.0          47.0            5.5     6375     1275
+smooth_z25_p3                  42.2          42.2            2.5     6375     1275
+
+correct-finger % by which finger was bent:
+method                   thumb   index  middle    ring   pinky
+baseline_z20              29.6    85.3    73.3    60.5    58.6
+smooth_z20                31.8    91.8    83.6    68.1    64.6
+smooth_z25                23.1    83.6    69.2    51.1    51.0
+smooth_z25_p2             18.4    77.9    57.6    41.3    39.8
+smooth_z25_p3             17.1    73.4    50.6    36.0    34.1
