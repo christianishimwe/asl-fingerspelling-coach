@@ -122,16 +122,33 @@ function renderTiles() {
   }
 }
 
+let letterPhotos = null;
+
+function letterPhotosPresent() {
+  if (!letterPhotos) {
+    const url = new URL("../assets/letters/A.jpg", import.meta.url);
+    letterPhotos = fetch(url, { method: "HEAD" }).then(
+      (response) => response.ok,
+      () => false
+    );
+  }
+  return letterPhotos;
+}
+
 function showPhoto(name) {
   photo.classList.remove("has-photo");
   photo.textContent = "Reference photo of the sign";
-  const img = new Image();
-  img.alt = `Reference photo of the sign ${name}`;
-  img.onload = () => {
-    photo.classList.add("has-photo");
-    photo.replaceChildren(img);
-  };
-  img.src = new URL(`../assets/letters/${name}.jpg`, import.meta.url).href;
+  letterPhotosPresent().then((present) => {
+    if (!present || name !== letter) return;
+    const img = new Image();
+    img.alt = `Reference photo of the sign ${name}`;
+    img.onload = () => {
+      if (name !== letter) return;
+      photo.classList.add("has-photo");
+      photo.replaceChildren(img);
+    };
+    img.src = new URL(`../assets/letters/${name}.jpg`, import.meta.url).href;
+  });
 }
 
 function selectLetter(name) {

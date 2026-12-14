@@ -16,9 +16,11 @@ The Python webcam app is unchanged. Run it from the project root with `python as
 
 ## GitHub Pages
 
-Push the branch, then in the repo settings set Pages to that branch. The pages live in `web/`, so the address is:
+Push the branch, then in the repo settings set Pages to that branch. The site is at:
 
 `https://<user>.github.io/<repo>/web/`
+
+`web/data/reference.json` must be committed. If the practice page shows no letter tiles, data/reference.json is missing. Run the export script.
 
 Relative links keep working if the folder is served from a sub-path such as `/asl-coach/`. To make this folder the site root, publish the contents of `web/` rather than the whole repo.
 

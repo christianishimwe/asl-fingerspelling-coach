@@ -34,6 +34,7 @@ def main():
         "hold_ms": 1000,
     }
     dest = os.path.join(ROOT, "web", "data", "reference.json")
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "w", encoding="utf-8") as handle:
         json.dump(payload, handle, indent=2)
         handle.write("\n")
