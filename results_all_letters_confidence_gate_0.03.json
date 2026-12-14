@@ -1,0 +1,57 @@
+{
+  "header": "Confidence gate, measured on top of the shipped coaching rule (smooth_z25, z=2.5, persistence=1).\nSame bend / jitter / T / trials as the combined run (seed 0).\nVisible-history table: the newest frame is kept, and 30% of earlier frames are dropped. Gated throws those frames away. Ungated fills them with landmark noise at 25% of hand size and still runs the smoother.\nLost-current numbers are below the table: the newest frame has no detection. Gated gives no correction. Ungated repeats whatever the remaining frames would have said.\nComputed after the demo. The demo video's live coach uses the 14-letter results in results_final_* and coach_config.json. Those files are not changed. This run includes the letters added after that measurement.",
+  "results": {
+    "gated": {
+      "correct_finger_pct": 54.44274809160305,
+      "correct_finger_and_direction_pct": 54.44274809160305,
+      "false_alarm_pct_on_correct_hands": 20.661577608142494,
+      "n_bent": 9825,
+      "n_clean": 1965,
+      "per_finger_correct_pct": {
+        "thumb": 20.15267175572519,
+        "index": 80.61068702290076,
+        "middle": 74.86005089058524,
+        "ring": 48.040712468193384,
+        "pinky": 48.54961832061068
+      }
+    },
+    "ungated": {
+      "correct_finger_pct": 53.86259541984733,
+      "correct_finger_and_direction_pct": 53.86259541984733,
+      "false_alarm_pct_on_correct_hands": 55.82697201017812,
+      "n_bent": 9825,
+      "n_clean": 1965,
+      "per_finger_correct_pct": {
+        "thumb": 26.97201017811705,
+        "index": 82.23918575063614,
+        "middle": 69.77099236641222,
+        "ring": 42.391857506361326,
+        "pinky": 47.93893129770992
+      }
+    }
+  },
+  "notes": "When the newest frame has no detection:\n  gated correction hints, after a bent hand:  0.0%\n  ungated stale hints, after a bent hand:    62.6%\n  gated correction hints, after a correct hand: 0.0%\n  ungated stale hints, after a correct hand:   21.4%\n  n bent 9825, n clean 1965\n\nHandedness score on the cached reference photos (min 0.826, 10th pct 0.968, median 0.987). Share below 0.6: 0.0%. Share below 0.8: 0.0%.\nReference photos through the live gate (conf \u2265 0.6, hand \u2265 0.07 of the long side, fewer than 3 landmarks in the outer 2%): pass 393, no_hand 0, low_conf 0, small 0, clipped 0\nThe score is MediaPipe's left/right confidence, not the palm-detector score. A missed detection never returns landmarks, so it is counted as no hand.",
+  "lost_current_frame": {
+    "n_bent": 9825,
+    "n_clean": 1965,
+    "gated_correction_hint_pct_on_bent_then_lost": 0.0,
+    "ungated_stale_correction_hint_pct_on_bent_then_lost": 62.55470737913486,
+    "gated_correction_hint_pct_on_clean_then_lost": 0.0,
+    "ungated_stale_correction_hint_pct_on_clean_then_lost": 21.374045801526716
+  },
+  "reference_photos": {
+    "n": 393,
+    "score_min": 0.8258939385414124,
+    "score_p10": 0.9680826306343079,
+    "score_median": 0.9866816997528076,
+    "fraction_below_0.6": 0.0,
+    "fraction_below_0.8": 0.0,
+    "gate_counts": {
+      "pass": 393,
+      "no_hand": 0,
+      "low_conf": 0,
+      "small": 0,
+      "clipped": 0
+    }
+  }
+}

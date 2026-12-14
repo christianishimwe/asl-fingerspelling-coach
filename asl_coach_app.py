@@ -1,13 +1,4 @@
-"""
-Webcam coach for the static letters in data_midterm.
-
-    source .venv/bin/activate
-    python asl_coach_app.py
-
-Press the round record button on the camera panel. The coach uses the setting
-written by asl_coach_iterations.py (smoothing, z threshold, short persistence,
-and the silence gate). Still photos are a second way to try the same rule.
-"""
+"""Webcam coach for the static letters in data_midterm."""
 import argparse
 import os
 

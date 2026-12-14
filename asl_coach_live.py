@@ -1,14 +1,4 @@
-"""
-Live ASL fingerspelling coach shared by the webcam app and the new measurements.
-
-The coaching rule is the one the midterm pointed at for the demo: Gaussian
-smoothing over recent frames, a z threshold near 2.5, and an optional short
-persistence rule. A separate gate stays silent when MediaPipe loses the hand
-or the hand is too small, clipped, or low-confidence.
-
-Landmarks and curl features match asl_coach_experiment.py, so a reference
-built from data_midterm can be compared with a webcam frame.
-"""
+"""Live coach: hand landmarks, curl reference, smoothing, and the silence gate."""
 import glob
 import json
 import os

@@ -1,0 +1,27 @@
+Whole-hand Procrustes with RANSAC, same photos and the same 45° bend test.
+Each hand is a similarity (scale, rotation, translation, no reflection) in the 2D image plane.
+RANSAC draws 20 minimal subsets and ignores landmarks farther than 0.12 hand-sizes from the letter's mean shape, then refits on the inliers. The score for a finger is the mean leftover distance of its two outer joints.
+That distance is a z-score against the leave-one-out reference. Direction (curl vs straighten) still comes from the curl angle, because a distance has no sign.
+Median fingertip move from a 45° bend, as a fraction of hand size:
+finger    image plane       3D
+thumb           0.248    0.468
+index           0.207    0.384
+middle          0.180    0.410
+ring            0.219    0.413
+pinky           0.130    0.318
+Non-thumb image-plane median is 0.193. Procrustes uses the image plane (x, y). Inlier threshold is 0.12 of hand size.
+procrustes_last_* uses the newest frame. procrustes_smooth_* smooths the distance, and the curl used for direction, over the 15-frame window.
+Computed after the demo. The demo video's live coach uses the 14-letter results in results_final_* and coach_config.json. Those files are not changed. This run includes the letters added after that measurement.
+
+method                  finger ok %  finger+dir %  false alarm %   n_bent  n_clean
+procrustes_last_z2             77.4          74.9           47.4     9825     1965
+procrustes_last_z25            74.6          72.2           24.8     9825     1965
+procrustes_smooth_z2           79.4          78.2           30.8     9825     1965
+procrustes_smooth_z25          76.1          74.9           13.4     9825     1965
+
+correct-finger % by which finger was bent:
+method                   thumb   index  middle    ring   pinky
+procrustes_last_z2        87.7    83.3    80.4    75.9    59.5
+procrustes_last_z25       86.5    79.9    78.4    73.0    55.3
+procrustes_smooth_z2      88.8    85.5    83.6    77.5    61.7
+procrustes_smooth_z25     87.3    81.2    80.8    74.4    56.6

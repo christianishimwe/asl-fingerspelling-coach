@@ -4,14 +4,22 @@ A webcam coach for static ASL fingerspelling letters. MediaPipe Hands finds the 
 
 Reference photos live in `data_midterm/<LETTER>/`.
 
-## Run locally
+## Setup
 
-Python 3.11:
+This folder does not include `.venv`. From the project folder, with Python 3.11:
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+```
+
+On Windows, activate with `.venv\Scripts\activate` instead of `source .venv/bin/activate`.
+
+## Run the coach
+
+```bash
+source .venv/bin/activate
 python asl_coach_app.py
 ```
 

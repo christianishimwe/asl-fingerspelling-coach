@@ -1,23 +1,4 @@
-"""
-ASL fingerspelling coach: baseline + iteration 1 (temporal smoothing) experiment.
-
-Usage
------
-1. Put photos of your own hand in  data/<LETTER>/*.jpg  (e.g. data/A/1.jpg ... 10+ per letter).
-   Suggested letters with clearly different handshapes: A, B, L, Y, W.
-2. python asl_coach_experiment.py --data data
-3. Copy the printed table into the report. Results are also saved to results.json.
-
-For a quick code check without photos:  python asl_coach_experiment.py --synthetic
-
-What it measures
-----------------
-Each held-out hand sample gets ONE finger deliberately bent by a known angle
-(landmark perturbation). The coach should flag exactly that finger, in the right
-direction. Landmark jitter is simulated over T frames to mimic webcam noise.
-  Baseline    : features from the last frame only.
-  Iteration 1 : features smoothed over T frames with a Gaussian kernel (own convolution).
-"""
+"""Curl features and the baseline versus smoothed comparison."""
 import argparse, glob, json, os
 import numpy as np
 
@@ -43,7 +24,6 @@ HINTS = {
 }
 
 
-#  features
 def _angle(p, q, r):
     """Angle in degrees at q between segments q->p and q->r."""
     u, v = p - q, r - q
@@ -61,7 +41,6 @@ def curl_features(lm):
     return np.array(out)
 
 
-#  reference + hints
 def build_reference(samples):
     """samples: (N,5) curl features of one letter -> (mean, std)."""
     return samples.mean(0), np.maximum(samples.std(0), MIN_STD)
@@ -103,7 +82,6 @@ def hand_features(lm, thumb_mode="curl"):
     return feat
 
 
-#  perturbation + noise
 def _rodrigues(v, axis, ang):
     axis = axis / (np.linalg.norm(axis) + 1e-9)
     return (v * np.cos(ang) + np.cross(axis, v) * np.sin(ang) + axis * np.dot(axis, v) * (1 - np.cos(ang)))
@@ -148,8 +126,7 @@ def gaussian_kernel_1d(size, sigma):
 
 
 def smooth_last(seq, sigma=2.0):
-    """seq: (T,5) features over time. Gaussian-smooth each column with our own
-    convolution (edge-replicated) and return the value at the last frame."""
+    """seq: (T,5) features over time. Gaussian-smooth each column and return the last frame."""
     T = seq.shape[0]
     size = min(2 * int(3 * sigma) + 1, 2 * (T // 2) - 1) if T > 3 else 3
     k = gaussian_kernel_1d(size, sigma)
@@ -159,7 +136,6 @@ def smooth_last(seq, sigma=2.0):
     return sm[-1]
 
 
-#  data
 def load_landmarks(data_dir):
     import cv2
     import mediapipe as mp
@@ -215,7 +191,6 @@ def synthetic_landmarks(n_per_letter=12, seed=0):
     return data
 
 
-#  evaluation
 def evaluate(data, bend_deg=45, jitter=0.03, T=15, trials=5, seed=0,
              z_thresh=2.0, persist_k=5, thumb_mode="curl"):
     """Compare methods on the same perturbed trials.
@@ -237,8 +212,6 @@ def evaluate(data, bend_deg=45, jitter=0.03, T=15, trials=5, seed=0,
             ref = build_reference(train)
             for tr in range(trials):
                 clean = X[i]
-                # jitter is a FRACTION of hand size (wrist to middle-finger base), so the test
-                # means the same thing for a 300 px hand and a 1500 px hand
                 noise_px = jitter * np.linalg.norm(clean[9] - clean[0])
                 for target in FINGERS:
                     bent = bend_finger(clean, target, bend_deg, thumb_mode=thumb_mode)
