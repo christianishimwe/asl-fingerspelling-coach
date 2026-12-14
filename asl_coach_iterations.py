@@ -1,17 +1,6 @@
-"""
-Three measurements that come after the midterm, on the same 14 letters.
+"""False-alarm policy, confidence gate, and Procrustes comparison.
 
-1. Combined false-alarm policy: smoothing, z = 2.5, and a short persistence rule.
-2. Confidence gate: stay silent when the current frame has no hand, and do not
-   let dropped frames pollute the smoother.
-3. Whole-hand Procrustes alignment with RANSAC, compared with the curl coach.
-
-The shipped webcam settings are chosen from measurement 1 and written to
-coach_config.json. A partial run (--letters or --trials) only prints; it does
-not overwrite that file.
-
-    python asl_coach_iterations.py
-    python asl_coach_iterations.py --letters A --trials 1
+A partial run (--letters or --trials) prints only and does not write coach_config.json.
 """
 import argparse
 import json
@@ -661,9 +650,15 @@ def main():
     ap.add_argument("--bend", type=float, default=45.0)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--rebuild-cache", action="store_true")
+    ap.add_argument(
+        "--out-prefix",
+        default="",
+        help="write results_<prefix>_*.json and leave results_final_* and coach_config.json unchanged",
+    )
     args = ap.parse_args()
     which = set(args.which.split(",")) if args.which != "all" else {"combined", "gate", "procrustes"}
     official = is_official(args)
+    prefix = args.out_prefix.strip()
 
     live_self_check()
     check_umeyama()
@@ -676,7 +671,7 @@ def main():
     else:
         print(f"Loading {CACHE_PATH}", flush=True)
         data, scores, hw = load_cache(CACHE_PATH)
-    if official or not args.letters:
+    if (official or not args.letters) and not prefix:
         save_references(data)
         print(f"Saved references for {', '.join(sorted(data))} ({sum(len(v) for v in data.values())} hands)", flush=True)
 
@@ -706,7 +701,14 @@ def main():
             f"Letters: {counts}.\n"
             f"Selection: {why}"
         )
-        if official:
+        if prefix:
+            header += (
+                "\nComputed after the demo. The demo video's live coach uses the 14-letter results "
+                "in results_final_* and coach_config.json. Those files are not changed. "
+                "This run includes the letters added after that measurement."
+            )
+            write_pair(f"results_{prefix}_combined_0.03", header, res)
+        elif official:
             write_pair("results_final_combined_0.03", header, res)
             policy = dict(DEFAULT_POLICY)
             policy.update(
@@ -752,7 +754,21 @@ def main():
             "Gated gives no correction. Ungated repeats whatever the remaining frames would have said."
         )
         extra = _lost_lines(lost) + "\n\n" + _photo_lines(summary, policy)
-        if official:
+        if prefix:
+            header += (
+                "\nComputed after the demo. The demo video's live coach uses the 14-letter results "
+                "in results_final_* and coach_config.json. Those files are not changed. "
+                "This run includes the letters added after that measurement."
+            )
+            gate_stem = f"results_{prefix}_confidence_gate_0.03"
+            write_pair(gate_stem, header, visible, extra=extra)
+            with open(os.path.join(ROOT, gate_stem + ".json")) as f:
+                payload = json.load(f)
+            payload["lost_current_frame"] = lost
+            payload["reference_photos"] = summary
+            with open(os.path.join(ROOT, gate_stem + ".json"), "w") as f:
+                json.dump(payload, f, indent=2)
+        elif official:
             write_pair("results_final_confidence_gate_0.03", header, visible, extra=extra)
             with open(os.path.join(ROOT, "results_final_confidence_gate_0.03.json")) as f:
                 payload = json.load(f)
@@ -782,7 +798,14 @@ def main():
             f"{shift}\n"
             "procrustes_last_* uses the newest frame. procrustes_smooth_* smooths the distance, and the curl used for direction, over the 15-frame window."
         )
-        if official:
+        if prefix:
+            header += (
+                "\nComputed after the demo. The demo video's live coach uses the 14-letter results "
+                "in results_final_* and coach_config.json. Those files are not changed. "
+                "This run includes the letters added after that measurement."
+            )
+            write_pair(f"results_{prefix}_procrustes_0.03", header, res)
+        elif official:
             write_pair("results_final_procrustes_0.03", header, res)
         else:
             print(header, flush=True)

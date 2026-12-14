@@ -2,6 +2,6 @@
 __pycache__/
 *.pyc
 .DS_Store
-data/
+/data/
 data_midterm/
 data_midterm_future/

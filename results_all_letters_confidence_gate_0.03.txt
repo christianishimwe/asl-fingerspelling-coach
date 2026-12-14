@@ -1,0 +1,25 @@
+Confidence gate, measured on top of the shipped coaching rule (smooth_z25, z=2.5, persistence=1).
+Same bend / jitter / T / trials as the combined run (seed 0).
+Visible-history table: the newest frame is kept, and 30% of earlier frames are dropped. Gated throws those frames away. Ungated fills them with landmark noise at 25% of hand size and still runs the smoother.
+Lost-current numbers are below the table: the newest frame has no detection. Gated gives no correction. Ungated repeats whatever the remaining frames would have said.
+Computed after the demo. The demo video's live coach uses the 14-letter results in results_final_* and coach_config.json. Those files are not changed. This run includes the letters added after that measurement.
+
+method                  finger ok %  finger+dir %  false alarm %   n_bent  n_clean
+gated                          54.4          54.4           20.7     9825     1965
+ungated                        53.9          53.9           55.8     9825     1965
+
+correct-finger % by which finger was bent:
+method                   thumb   index  middle    ring   pinky
+gated                     20.2    80.6    74.9    48.0    48.5
+ungated                   27.0    82.2    69.8    42.4    47.9
+
+When the newest frame has no detection:
+  gated correction hints, after a bent hand:  0.0%
+  ungated stale hints, after a bent hand:    62.6%
+  gated correction hints, after a correct hand: 0.0%
+  ungated stale hints, after a correct hand:   21.4%
+  n bent 9825, n clean 1965
+
+Handedness score on the cached reference photos (min 0.826, 10th pct 0.968, median 0.987). Share below 0.6: 0.0%. Share below 0.8: 0.0%.
+Reference photos through the live gate (conf ≥ 0.6, hand ≥ 0.07 of the long side, fewer than 3 landmarks in the outer 2%): pass 393, no_hand 0, low_conf 0, small 0, clipped 0
+The score is MediaPipe's left/right confidence, not the palm-detector score. A missed detection never returns landmarks, so it is counted as no hand.

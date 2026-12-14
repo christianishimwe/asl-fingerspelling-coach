@@ -1,0 +1,22 @@
+Combined false-alarm policy, recomputed on the cached landmarks.
+Leave-one-out, bend 45°, jitter 3% of hand size, T=15, trials=5, seed=0.
+baseline_z20 and smooth_z20 repeat the midterm rules (single frame, and Gaussian smoothing at z=2.0).
+The z=2.5 rows add that threshold, then require the smoothed hint to agree for 2 or 3 frames.
+Letters: A 15, B 14, C 15, D 26, E 12, F 13, G 14, H 16, I 22, K 26, L 29, M 17, N 28, O 12, P 6, Q 4, R 18, S 9, T 7, U 33, V 6, W 21, X 7, Y 23.
+Selection: Among smoothing at z=2.5 with persistence 1, 2, or 3 frames, methods below 50% correct-finger were set aside, then the lowest false-alarm rate was kept. Selected smooth_z25.
+Computed after the demo. The demo video's live coach uses the 14-letter results in results_final_* and coach_config.json. Those files are not changed. This run includes the letters added after that measurement.
+
+method                  finger ok %  finger+dir %  false alarm %   n_bent  n_clean
+baseline_z20                   58.1          58.1           49.9     9825     1965
+smooth_z20                     64.7          64.7           37.5     9825     1965
+smooth_z25                     53.9          53.9           18.9     9825     1965
+smooth_z25_p2                  45.2          45.2            7.0     9825     1965
+smooth_z25_p3                  40.3          40.3            3.5     9825     1965
+
+correct-finger % by which finger was bent:
+method                   thumb   index  middle    ring   pinky
+baseline_z20              25.2    81.7    75.3    55.7    52.7
+smooth_z20                26.3    88.2    85.9    63.7    59.6
+smooth_z25                18.4    80.4    73.5    50.2    46.8
+smooth_z25_p2             13.6    75.2    64.0    37.3    35.7
+smooth_z25_p3             12.2    71.2    56.5    31.8    30.0
